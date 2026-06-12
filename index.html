@@ -1,58 +1,79 @@
-<div style="max-width: 400px; margin: 20px auto; padding: 20px; border: 1px solid #ccc; border-radius: 10px; font-family: Arial, sans-serif; background-color: #f9f9f9; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
-    <h2 style="text-align: center; color: #333;">मटेरियल कैलकुलेटर</h2>
-    
-    <label style="display: block; margin-top: 10px; font-weight: bold;">लेंथ (Feet):</label>
-    <input type="number" id="length" value="10" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;">
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Website</title>
+    <style>
+        body {
+            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+        }
 
-    <label style="display: block; margin-top: 10px; font-weight: bold;">विड्थ (Feet):</label>
-    <input type="number" id="width" value="10" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;">
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
 
-    <label style="display: block; margin-top: 10px; font-weight: bold;">मोटाई (Inches):</label>
-    <input type="number" id="thickness" value="5" style="width: 100%; padding: 8px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px;">
+        .animated-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(to right, #ff007f, #7f00ff, #00f0ff, #ff007f);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineText 4s linear infinite;
+            text-align: center;
+            margin-bottom: 20px;
+        }
 
-    <button onclick="calculateMaterial()" style="width: 100%; padding: 10px; background-color: #28a745; color: white; border: none; border-radius: 5px; font-size: 16px; font-weight: bold; margin-top: 15px; cursor: pointer;">कैलकुलेट करें</button>
+        @keyframes shineText {
+            to { background-position: 200% center; }
+        }
 
-    <div id="result" style="margin-top: 20px; padding: 10px; background-color: #e9ecef; border-radius: 5px; display: none;">
-        <h3 style="margin-top: 0; color: #333;">ज़रूरी मटेरियल:</h3>
-        <p><strong>सीमेंट:</strong> <span id="cementOutput">0</span> बैग</p>
-        <p><strong>रेत (Sand):</strong> <span id="sandOutput">0</span> CFT</p>
-        <p><strong>गिट्टी (Aggregate):</strong> <span id="aggregateOutput">0</span> CFT</p>
+        .main-card {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s ease;
+            cursor: pointer;
+            color: white;
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .main-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .main-card:active {
+            transform: scale(0.92);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-card">
+        <h1 class="animated-title">स्वागत है</h1>
+        <p>यह आपका नया एनिमेटेड पेज है।</p>
     </div>
-</div>
 
-<script>
-function calculateMaterial() {
-    let l = parseFloat(document.getElementById('length').value) || 0;
-    let w = parseFloat(document.getElementById('width').value) || 0;
-    let t = parseFloat(document.getElementById('thickness').value) || 0;
+</body>
+</html>
 
-    // इंच को फीट में बदलें
-    let tFeet = t / 12;
-
-    // गीला वॉल्यूम (Wet Volume) CFT में
-    let wetVolume = l * w * tFeet;
-
-    // सूखा वॉल्यूम (Dry Volume) = Wet Volume * 1.54
-    let dryVolume = wetVolume * 1.54;
-
-    // M20 रेश्यो मानकर (1:1.5:3) -> कुल भाग = 5.5
-    let totalRatio = 5.5;
-
-    // सीमेंट कैलकुलेशन (1 बैग = 1.226 CFT)
-    let cementCFT = (1 / totalRatio) * dryVolume;
-    let cementBags = Math.ceil(cementCFT / 1.226);
-
-    // रेत कैलकुलेशन (1.5 भाग)
-    let sandCFT = Math.round(((1.5 / totalRatio) * dryVolume) * 100) / 100;
-
-    // गिट्टी कैलकुलेशन (3 भाग)
-    let aggCFT = Math.round(((3 / totalRatio) * dryVolume) * 100) / 100;
-
-    // रिजल्ट दिखाएं
-    document.getElementById('cementOutput').innerText = cementBags;
-    document.getElementById('sandOutput').innerText = sandCFT;
-    document.getElementById('aggregateOutput').innerText = aggCFT;
-    document.getElementById('result').style.display = 'block';
-}
-                                                                                         </script>
-  
